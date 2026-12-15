@@ -343,10 +343,16 @@ a.tag:focus-visible,a.chip:focus-visible,a.ah-badge:focus-visible{outline:2px so
 .pow-stat{background:rgba(8,24,18,.85);padding:.85rem .9rem;min-width:0;}
 .pow-stat b{display:block;font-family:'Cinzel',serif;font-weight:800;font-size:clamp(1.35rem,2.8vw,1.75rem);line-height:1.05;color:var(--gold);}
 .pow-stat span{display:block;margin-top:.32rem;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.35;color:var(--muted);}
-.pow-cta{display:inline-flex;align-items:center;gap:.6rem;font-size:.83rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);}
-.pow-chev{flex:0 0 auto;width:26px;height:26px;padding:3px;border:1px solid var(--line);border-radius:50%;color:var(--muted);
+.pow-cta{display:inline-flex;align-items:center;gap:.65rem;padding:.95rem 1.7rem;border-radius:50px;
+  background:var(--grad-gold);color:#10201a;font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:0 12px 28px rgba(232,184,75,.32),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;}
+.pow-intro-btn:hover .pow-cta,.pow-intro-btn:focus-visible .pow-cta{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 34px rgba(232,184,75,.45),inset 0 1px 0 rgba(255,255,255,.4);}
+.pow-cta-hint{display:block;margin-top:.7rem;font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:.01em;}
+.pow-cta-hint b{color:var(--text);font-weight:700;}
+.pow-chev{flex:0 0 auto;width:26px;height:26px;padding:3px;border:1.5px solid rgba(16,32,26,.55);border-radius:50%;color:#10201a;
   transition:transform .3s cubic-bezier(.22,.61,.36,1),border-color .25s,color .25s;}
-.pow-intro-btn[aria-expanded="true"] .pow-chev{transform:rotate(180deg);color:var(--gold);border-color:var(--gold2);}
+.pow-intro-btn[aria-expanded="true"] .pow-chev{transform:rotate(180deg);}
 .pow-nojs{display:none;margin:0;padding:0 2.2rem 1.6rem;font-size:.82rem;font-weight:600;color:var(--muted);}
 
 /* Collapse container. Collapsed from first paint whenever JS is available (html.js),
@@ -376,7 +382,8 @@ html.js #pow-panel.pow-collapsed:not(.pow-open),
   .pow-stats{grid-template-columns:1fr 1fr;margin:1.1rem 0 1.05rem;border-radius:14px;}
   .pow-stat{padding:.8rem .75rem;}
   .pow-stat span{font-size:.64rem;letter-spacing:.05em;}
-  .pow-cta{font-size:.78rem;}
+  .pow-cta{font-size:.8rem;padding:.85rem 1.35rem;width:100%;justify-content:center;}
+  .pow-cta-hint{font-size:.8rem;}
   /* proof chips: tidy equal-width 2-column grid instead of ragged wrapped pills */
   .proof-tags{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;}
   .proof-tags .stack-chip{
@@ -797,7 +804,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
           <div class="pow-stat"><b>40</b><span>Evidence screenshots &middot; Cascade</span></div>
           <div class="pow-stat"><b>29</b><span>Bugs filed &middot; Cascade</span></div>
         </div>
-        <span class="pow-cta"><span class="pow-cta-label">View the proof</span><svg class="pow-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="pow-cta"><span class="pow-cta-label">Click here to see the full proof</span><svg class="pow-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="pow-cta-hint">Tap this card to open the <b>QANAT</b>, <b>AgentReel</b> and <b>Cascade</b> test reports, screenshots and links below.</span>
       </button>
       <p class="pow-nojs">All three proof cards are shown below.</p>
     </div>
@@ -1090,8 +1098,8 @@ if(powToggle&&powPanel){
     powPanel.classList.toggle('pow-open',open);
     powPanel.classList.toggle('pow-collapsed',!open);
     powToggle.setAttribute('aria-expanded',open?'true':'false');
-    powToggle.setAttribute('aria-label',open?'Hide the proof':'View the proof');
-    if(powLabel) powLabel.textContent=open?'Hide the proof':'View the proof';
+    powToggle.setAttribute('aria-label',open?'Hide the full proof':'Click here to see the full proof');
+    if(powLabel) powLabel.textContent=open?'Hide the full proof':'Click here to see the full proof';
     if(open) requestAnimationFrame(()=>powCards.forEach(el=>el.classList.add('in')));
   };
   setPow(false);
